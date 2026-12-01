@@ -1,0 +1,7 @@
+{{- /* Flat index with the level 2 and 3 headings. */ -}}
+{{- range . }}
+  {{- if and .Title (or (eq .Level 2) (eq .Level 3)) }}
+<a href="#{{ .ID }}"{{ if eq .Level 3 }} class="lvl-3"{{ end }}>{{ .Title | plainify }}</a>
+  {{- end }}
+  {{- with .Headings }}{{ partial "indice.html" . }}{{ end }}
+{{- end }}

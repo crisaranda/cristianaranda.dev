@@ -1,0 +1,8 @@
+{{- /* Diagram. Usage: ```mermaid {caption="What the diagram shows"}
+       Add wide=true for a big diagram that should keep its size and scroll sideways.
+       The script that draws it is loaded only on pages that have a diagram. */ -}}
+<figure class="diagram{{ if .Attributes.wide }} is-wide{{ end }}">
+  <pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
+  {{- with .Attributes.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- .Page.Store.Set "hasMermaid" true -}}

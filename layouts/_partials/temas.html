@@ -1,0 +1,22 @@
+{{- /* Topic cards. A topic with no articles yet shows as coming soon. */ -}}
+<div class="topic-grid">
+  {{- range hugo.Data.topics.lista }}
+  {{- $p := site.GetPage (printf "/topics/%s" .id) }}
+  {{- if $p }}
+  <a class="card topic" href="{{ $p.RelPermalink }}">
+    <span class="solve-ic"><svg class="i" aria-hidden="true"><use href="#i-{{ .icono }}"/></svg></span>
+    <h3>{{ .name }}</h3>
+    <p>{{ .text }}</p>
+    {{- $n := len $p.Pages }}
+    <span class="topic-count">{{ $n }} {{ if eq $n 1 }}{{ T "guia" }}{{ else }}{{ T "guias" }}{{ end }}</span>
+  </a>
+  {{- else }}
+  <div class="card topic is-soon">
+    <span class="solve-ic"><svg class="i" aria-hidden="true"><use href="#i-{{ .icono }}"/></svg></span>
+    <h3>{{ .name }}</h3>
+    <p>{{ .text }}</p>
+    <span class="topic-count">{{ T "pronto" }}</span>
+  </div>
+  {{- end }}
+  {{- end }}
+</div>

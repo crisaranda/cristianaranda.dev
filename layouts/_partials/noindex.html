@@ -1,0 +1,6 @@
+{{- /* True when search engines must not list this page: the 404 page, a page with «noindex = true»,
+       and a section or a topic list that has nothing in it yet. Used by head.html and by sitemap.xml. */ -}}
+{{- $no := false }}
+{{- if or (eq .Kind "404") .Params.noindex }}{{ $no = true }}{{ end }}
+{{- if and (in (slice "section" "taxonomy" "term") .Kind) (eq (len .Pages) 0) }}{{ $no = true }}{{ end }}
+{{- return $no }}

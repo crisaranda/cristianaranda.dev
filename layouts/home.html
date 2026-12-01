@@ -1,0 +1,89 @@
+{{ define "main" }}
+{{- $escritos := (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+{{- $proyectos := site.GetPage "/projects" }}
+
+<section class="hero home-hero wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      {{- with .Params.etiqueta }}<div class="eyebrow"><span class="dot brand"></span>{{ . }}</div>{{ end }}
+      {{ .Content }}
+      <div class="actions">
+        {{- /* Main button: the writing. While there are no articles yet, the project in progress instead. */}}
+        {{- $enCurso := false }}
+        {{- with $proyectos }}{{ with (where .RegularPages "Params.estado" "next").ByDate.Reverse }}{{ $enCurso = index . 0 }}{{ end }}{{ end }}
+        {{- if and (not $escritos) $enCurso }}<a class="btn btn-brand" href="{{ $enCurso.RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>{{ T "ver_proyecto" }}</a>
+        {{- else }}{{ with site.GetPage "/writing" }}<a class="btn btn-brand" href="{{ .RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>{{ T "leer_aprende" }}</a>{{ end }}
+        {{- end }}
+        {{- with site.GetPage "/about" }}<a class="btn btn-line" href="{{ .RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>{{ T "sobre_mi" }}</a>{{ end }}
+      </div>
+    </div>
+    {{- with .Params.terminal }}
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>~</span></div>
+<pre>{{ range split (trim . "\n") "\n" }}{{ if hasPrefix . "$ " }}<span class="p">$</span> {{ strings.TrimPrefix "$ " . }}{{ else if hasPrefix . "# " }}<span class="k">{{ strings.TrimPrefix "# " . }}</span>{{ else }}{{ replaceRE `\b(Ready|True|ok|done|measured|tested)\b` `<span class="ok">$1</span>` (htmlEscape .) | safeHTML }}{{ end }}
+{{ end }}</pre>
+    </div>
+    {{- end }}
+  </div>
+  {{- with .Params.franja }}
+  <ul class="method">
+    {{- range . }}
+    <li><svg class="i" aria-hidden="true"><use href="#i-{{ .icono }}"/></svg><b>{{ .titulo }}</b><p>{{ .texto }}</p></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+
+{{- /* Latest writing: the newest article in full, the next four as a short list, and a link to all of them. */ -}}
+{{- with site.GetPage "/writing" }}
+<section class="section wrap">
+  <div class="log-head">
+    <div><span class="kicker">{{ .Title }}</span><h2 class="title">{{ T "ultimo_aprende" }}</h2></div>
+    {{- if $escritos }}<a class="more" href="{{ .RelPermalink }}">{{ T "todo_aprende" }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>{{ end }}
+  </div>
+  {{- with $escritos }}
+  {{- with index . 0 }}
+  <article class="card latest">
+    <div class="post-meta">
+      {{- range first 1 (.GetTerms "topics") }}<span class="kind info">{{ .LinkTitle }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+      <span>{{ .ReadingTime }} {{ T "lectura" }}</span>
+      {{- if .Params.muestra }}<span class="kind warn">{{ T "muestra" }}</span>{{ end }}
+      {{- if .Draft }}<span class="kind warn">{{ T "borrador" }}</span>{{ end }}
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+    {{- with .Description }}<p>{{ . }}</p>{{ end }}
+    <span class="btn btn-brand latest-go" aria-hidden="true">{{ T "leer_articulo" }} <svg class="i"><use href="#i-arrow"/></svg></span>
+  </article>
+  {{- end }}
+  {{- with first 4 (after 1 .) }}
+  <ol class="latest-list">
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">
+      <span class="latest-title">{{ .LinkTitle }}</span>
+      <span class="latest-meta">
+        {{- range first 1 (.GetTerms "topics") }}<span>{{ .LinkTitle }}</span>{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+        {{- if .Params.muestra }}<span class="kind warn">{{ T "muestra" }}</span>{{ end }}
+        {{- if .Draft }}<span class="kind warn">{{ T "borrador" }}</span>{{ end }}
+      </span>
+    </a></li>
+    {{- end }}
+  </ol>
+  {{- end }}
+  {{- else }}
+  {{ partial "vacio.html" . }}
+  {{- end }}
+</section>
+{{- end }}
+
+{{- /* Projects: the newest three, newest first. */ -}}
+{{- with $proyectos }}{{ with .RegularPages.ByDate.Reverse }}
+<section class="section wrap">
+  <div class="log-head"><div><span class="kicker">{{ $proyectos.Title }}</span><h2 class="title">{{ $proyectos.Params.titular | default $proyectos.Title | markdownify | plainify }}</h2></div><a class="more" href="{{ $proyectos.RelPermalink }}">{{ T "todos_proyectos" }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  {{ partial "proyectos.html" (first 3 .) }}
+</section>
+{{- end }}{{ end }}
+
+{{ partial "suscribir.html" (dict "tag" "home") }}
+{{ end }}

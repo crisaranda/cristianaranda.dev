@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="wrap page-head">
+  <span class="kicker">{{ .Title }}</span>
+  <h1>{{ .Params.titular | default .Title | markdownify }}</h1>
+  {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</section>
+<section class="wrap page-body">
+  {{ partial "filtros.html" (dict "actual" .) }}
+  {{- with .RegularPages }}
+  {{- $n := len . }}
+  <p class="filter-count">{{ $n }} {{ if eq $n 1 }}{{ T "guia" }}{{ else }}{{ T "guias" }}{{ end }}</p>
+  {{ partial "entradas.html" . }}
+  {{- else }}
+  {{ partial "vacio.html" . }}
+  {{- end }}
+</section>
+{{ end }}

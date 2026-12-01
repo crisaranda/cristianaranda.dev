@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="wrap page-head">
+  <span class="kicker">{{ .Title }}</span>
+  <h1>{{ .Params.titular | default .Title | markdownify }}</h1>
+  {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</section>
+<section class="wrap page-body">
+  {{- with .RegularPages }}
+  {{ partial "entradas.html" . }}
+  {{- else }}
+  {{ partial "vacio.html" . }}
+  {{- end }}
+</section>
+{{ end }}

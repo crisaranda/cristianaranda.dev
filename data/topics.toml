@@ -1,0 +1,42 @@
+# The topics of Writing, in display order. Each one gets its own page and a filter on /writing/.
+# Each article carries one in "topics". icono is an icon id from layouts/_partials/sprite.html without "i-".
+[[lista]]
+  id = 'linux'
+  name = 'Linux'
+  icono = 'list'
+  text = 'Services, logs, disk and what a server is doing right now.'
+[[lista]]
+  id = 'networking'
+  name = 'Networking'
+  icono = 'net'
+  text = 'Subnets, routes, DNS and why two services cannot reach each other.'
+[[lista]]
+  id = 'account-and-identity'
+  name = 'Account and identity'
+  icono = 'cv'
+  text = 'Root, roles, policies and well-separated accounts.'
+[[lista]]
+  id = 'compute-and-containers'
+  name = 'Compute and containers'
+  icono = 'box'
+  text = 'Servers, containers and deploying without surprises.'
+[[lista]]
+  id = 'code-and-pipelines'
+  name = 'Code and pipelines'
+  icono = 'branch'
+  text = 'Terraform, scripts, Git and deploys that do not need me on the server.'
+[[lista]]
+  id = 'cost'
+  name = 'Cost'
+  icono = 'search'
+  text = 'Where the bill comes from and what I did about it.'
+[[lista]]
+  id = 'reliability'
+  name = 'Reliability'
+  icono = 'pulse'
+  text = 'Failures, alerts and what I do when something goes down.'
+[[lista]]
+  id = 'security'
+  name = 'Security'
+  icono = 'shield'
+  text = 'What was exposed and how I closed it.'

@@ -1,0 +1,68 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('site-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>{{ if .IsHome }}{{ site.Params.author }} · {{ site.Params.rol }}{{ else }}{{ .Title }} · {{ site.Params.author }}{{ end }}</title>
+{{- $descripcion := site.Params.description }}
+{{- with .Description }}{{ $descripcion = . }}{{ end }}
+<meta name="description" content="{{ $descripcion }}">
+<meta name="author" content="{{ site.Params.author }}">
+{{- /* Search engines: the 404 page and pages with nothing in them yet are kept out (see noindex.html). */}}
+{{- $noindex := partial "noindex.html" . }}
+{{- if $noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Params.author }}{{ else }}{{ .Title }} · {{ site.Params.author }}{{ end }}">
+<meta property="og:description" content="{{ $descripcion }}">
+{{- $articulo := and .IsPage (eq .Section "writing") }}
+<meta property="og:type" content="{{ if $articulo }}article{{ else if eq .Layout "about" }}profile{{ else }}website{{ end }}">
+{{- if ne .Kind "404" }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+{{- /* The image shown when a link to the site is shared. It is static/og-image.png, 1200 by 630. Its source is assets/og-image.svg. */}}
+<meta property="og:image" content="{{ "og-image.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Params.author }}. I build on AWS and I show my reasoning.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="{{ site.Language.Locale }}">
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- /* Structured data for search engines: the site name on the home page, who I am on About, and each article. */}}
+{{- $ld := false }}
+{{- if .IsHome }}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.Home.Permalink }}
+{{- else if eq .Layout "about" }}
+  {{- $perfiles := slice }}
+  {{- range slice site.Params.github site.Params.linkedin site.Params.youtube }}{{ with . }}{{ $perfiles = $perfiles | append . }}{{ end }}{{ end }}
+  {{- $yo := dict "@type" "Person" "name" site.Params.author "description" (site.Params.pie | default site.Params.description) "url" .Permalink "sameAs" $perfiles }}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "ProfilePage" "mainEntity" $yo }}
+{{- else if $articulo }}
+  {{- $autor := dict "@type" "Person" "name" site.Params.author "url" site.Home.Permalink }}
+  {{- with site.GetPage "/about" }}{{ $autor = merge $autor (dict "url" .Permalink) }}{{ end }}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" (.Description | default (.Summary | plainify | strings.TrimSpace)) "author" (slice $autor) "mainEntityOfPage" .Permalink }}
+  {{- if not .Date.IsZero }}{{ $ld = merge $ld (dict "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) }}{{ end }}
+{{- end }}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}
+{{- /* Icons: the .ico for old browsers, the SVG (it switches colours with the system theme) and the one for iOS home screens. */}}
+<link rel="icon" href="{{ "favicon.ico" | absURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080e1a" media="(prefers-color-scheme: dark)">
+{{- /* Fonts are served from this site (see the top of theme.css). The two seen first are preloaded. */}}
+<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/hanken-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := slice (resources.Get "css/theme.css") (resources.Get "css/articulo.css") | resources.Concat "css/sitio.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">

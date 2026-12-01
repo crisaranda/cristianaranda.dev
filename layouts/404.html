@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="wrap page-head e404">
+  <span class="eyebrow"><span class="dot warn"></span>404</span>
+  <h1>{{ T "no_existe" | safeHTML }}</h1>
+  <p class="lede">{{ T "no_existe_texto" }}</p>
+  <div class="term" aria-hidden="true">
+    <div class="term-bar"><i></i><i></i><i></i><span>~</span></div>
+<pre><span class="p">$</span> curl -sI cristianaranda.dev/this-page
+HTTP/2 <span class="k">404</span>
+<span class="p">$</span> cd ~</pre>
+  </div>
+  <div class="actions"><a class="btn btn-brand" href="{{ site.Home.RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>{{ T "volver" }}</a></div>
+</section>
+{{ end }}

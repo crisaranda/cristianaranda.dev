@@ -1,0 +1,42 @@
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <h3>{{ site.Params.author }}</h3>
+      {{- with (site.Params.pie | default site.Params.description) }}<p class="plain">{{ . }}</p>{{ end }}
+    </div>
+    <div>
+      <h3>{{ T "sitio" }}</h3>
+      <div class="foot-list">
+        {{- range site.Menus.main }}
+        {{- $vacia := false }}
+        {{- with .Page }}{{ if and .IsSection hugo.IsProduction (eq (len .RegularPages) 0) }}{{ $vacia = true }}{{ end }}{{ end }}
+        {{- if and .URL (not $vacia) }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+        {{- end }}
+      </div>
+    </div>
+    {{- $temas := slice }}
+    {{- range hugo.Data.topics.lista }}{{ with site.GetPage (printf "/topics/%s" .id) }}{{ $temas = $temas | append . }}{{ end }}{{ end }}
+    {{- with $temas }}
+    <div>
+      <h3>{{ T "temas" }}</h3>
+      <div class="foot-list">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
+    </div>
+    {{- end }}
+    <div>
+      <h3>{{ T "sigue" }}</h3>
+      <div class="foot-list">
+        {{- with site.Params.github }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer">GitHub</a>{{ end }}
+        {{- with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer">LinkedIn</a>{{ end }}
+        {{- with site.Params.youtube }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer">YouTube</a>{{ end }}
+        {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+      </div>
+    </div>
+  </div>
+  <div class="foot-end">
+    <span>© {{ now.Year }} {{ site.Params.author }}</span>
+    <div>
+      {{- with site.Params.lema }}<span>{{ . }}</span>{{ end }}
+      {{- with site.Params.sistemas }}<span><span class="dot brand"></span> {{ . }}</span>{{ end }}
+    </div>
+  </div>
+</div></footer>

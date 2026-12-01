@@ -1,0 +1,92 @@
+# Every small label on the site, like buttons, section titles and the email box texts.
+# The name on the left is what the templates use. Change only the text on the right.
+
+saltar = 'Skip to content'
+lectura = 'min read'
+borrador = 'draft'
+vacio_titulo = 'Nothing here yet'
+vacio = 'Articles come when a stage of Ohtli is done.'
+no_existe = 'Page not <em>found.</em>'
+no_existe_texto = 'This page does not exist or has moved.'
+volver = 'Back to home'
+tu_turno = 'Your turn'
+pregunta_predice = 'What do you think the cause is? Think, then open.'
+muestra = 'Sample'
+copiar = 'Copy'
+copiado = 'Copied'
+en_esta_pagina = 'On this page'
+todos = 'all'
+cambiar_tema = 'Switch between light and dark theme'
+etapa_done = 'Done'
+etapa_next = 'In progress'
+etapa_planned = 'Planned'
+trayectoria = 'Work history'
+# About page.
+de_un_vistazo = 'At a glance'
+ahora = 'What I am doing now'
+estudios = 'Education'
+ver_lab = 'Open the code on GitHub'
+temas = 'Topics'
+tema = 'Topic'
+pronto = 'No articles yet'
+guia = 'article'
+guias = 'articles'
+por = 'By'
+mas_de = 'More on'
+ver_tema = 'See the whole topic'
+leer_aprende = 'Read my writing'
+# The main button of the home page while there are no articles yet. It opens the project in progress.
+ver_proyecto = 'See the lab'
+sobre_mi = 'About me'
+ultimo_aprende = 'Latest writing'
+todo_aprende = 'All writing'
+
+# Callout titles, used when a callout has no titulo of its own.
+aviso_note = 'Note'
+aviso_tip = 'Tip'
+aviso_warn = 'Warning'
+aviso_danger = 'Danger'
+
+# Status bar.
+estado_sitio = 'Site status'
+hora = 'Time'
+hora_titulo = 'Current time in Mexico'
+ttfb_titulo = 'How long your browser waited for the first byte of this page'
+
+# Home and footer.
+sitio = 'Site'
+sigue_leyendo = 'Keep reading'
+leer_articulo = 'Read the article'
+
+# Footer.
+sigue = 'Follow'
+
+# Projects.
+todos_proyectos = 'All projects'
+empezo = 'Started'
+etapas = 'Stages'
+etapa_actual = 'Current stage'
+# «0 of 8 stages done» on the project card.
+de = 'of'
+etapas_hechas = 'stages done'
+# Project page.
+donde_va = 'Where it is now'
+real_titulo = 'What is real here'
+inventado = 'Made up'
+real = 'Real'
+metodo_titulo = 'How I run each stage'
+ruta_titulo = 'Stage by stage'
+deja_titulo = 'What each stage leaves behind'
+cerro = 'Closed'
+# Label over the documents of a stage that live in the code repository.
+documentos = 'In the repository'
+
+# Email box. With no Buttondown username in hugo.toml it shows «suscribir_cerrado» and the RSS link.
+suscribir_titulo = 'Get the next one'
+suscribir_texto = 'Each new article, as soon as it is out.'
+suscribir_nota = 'RSS needs no account and no email.'
+suscribir_cerrado = 'Email updates are not open yet. For now you can follow by RSS.'
+suscribir_correo = 'Your email address'
+suscribir_ejemplo = 'you@example.com'
+suscribir_boton = 'Follow'
+suscribir_por = 'Powered by Buttondown'

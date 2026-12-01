@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="wrap page-head">
+  <span class="kicker">{{ with site.GetPage "/writing" }}{{ .Title }}{{ end }}</span>
+  <h1>{{ T "temas" }}</h1>
+</section>
+<section class="wrap page-body">{{ partial "temas.html" . }}</section>
+{{ end }}

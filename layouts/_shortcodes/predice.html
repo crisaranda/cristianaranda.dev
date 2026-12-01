@@ -1,0 +1,7 @@
+{{- /* Bloque «predice antes de leer»: el lector piensa su hipótesis y después abre la causa. */ -}}
+<details class="predice">
+  <summary><span class="over">{{ T "tu_turno" }}</span><span class="predice-q">{{ .Get "pregunta" | default (T "pregunta_predice") }}</span></summary>
+  <div>
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</details>

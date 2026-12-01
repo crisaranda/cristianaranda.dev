@@ -1,0 +1,173 @@
+{{ define "main" }}
+{{- /* Project page. Every block shows only when its data exists, so a project with no stages or no method still looks finished.
+       Order: header with a status panel, what is real, how I run each stage, the stages as a roadmap,
+       what each stage leaves behind, the writing from the project and the email box. */ -}}
+{{- $id := .File.ContentBaseName }}
+{{- $escritos := (where (where site.RegularPages "Section" "writing") "Params.project" $id).ByDate.Reverse }}
+{{- $n := len $escritos }}
+{{- $etapas := .Params.etapas }}
+{{- $actual := -1 }}
+{{- range $i, $e := $etapas }}{{ if and (eq $actual -1) (eq $e.estado "next") }}{{ $actual = $i }}{{ end }}{{ end }}
+{{- $repo := .Params.repo }}
+
+<section class="wrap project-head">
+  <div class="project-intro">
+    <div class="crumbs"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a><span aria-hidden="true">/</span><span>{{ .LinkTitle }}</span></div>
+    <h1>{{ .Params.titular | default .Title | markdownify }}</h1>
+    <div class="lede">
+      {{- with .Description }}<p class="lede-first">{{ . }}</p>{{ end }}
+      {{- if .Content }}{{ .Content }}{{ else }}{{ with .Params.porque }}<p>{{ . }}</p>{{ end }}{{ end }}
+    </div>
+    {{- with .Params.chips }}<div class="chips project-chips">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</div>{{ end }}
+  </div>
+
+  <aside class="card status-panel" aria-label="{{ T "donde_va" }}">
+    <div class="status-top">
+      <span class="over">{{ T "donde_va" }}</span>
+      {{- with .Params.estado }}<span class="state {{ . }}"><span class="dot"></span>{{ T (printf "etapa_%s" .) }}</span>{{ end }}
+      {{- if .Draft }}<span class="kind warn">{{ T "borrador" }}</span>{{ end }}
+    </div>
+    {{- with $etapas }}
+    {{- if ge $actual 0 }}
+    {{- $e := index . $actual }}
+    <div class="status-now">
+      <span class="over quiet">{{ T "etapa_actual" }}</span>
+      <p class="track-now"><span class="stage-num">{{ printf "%02d" (add $actual 1) }}</span> {{ $e.titulo }}</p>
+    </div>
+    {{- end }}
+    <ol class="track" aria-label="{{ T "etapas" }}">
+      {{- range $i, $e := . }}
+      <li class="{{ $e.estado }}" title="{{ printf "%02d" (add $i 1) }} · {{ $e.titulo }}"><span class="track-bar" aria-hidden="true"></span><span class="track-num">{{ printf "%02d" (add $i 1) }}</span><span class="sr-only"> {{ $e.titulo }}, {{ T (printf "etapa_%s" $e.estado) }}</span></li>
+      {{- end }}
+    </ol>
+    <p class="track-count">{{ len (where . "estado" "done") }} {{ T "de" }} {{ len . }} {{ T "etapas_hechas" }}</p>
+    {{- end }}
+    <ul class="status-facts">
+      <li><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span>{{ T "empezo" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time></span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>{{ $n }} {{ if eq $n 1 }}{{ T "guia" }}{{ else }}{{ T "guias" }}{{ end }}</span></li>
+      {{- with $repo }}
+      <li><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ T "ver_lab" }}</a></li>
+      {{- else }}{{ with $.Params.codigo_pronto }}
+      <li><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span>{{ . }}</span></li>
+      {{- end }}{{ end }}
+    </ul>
+  </aside>
+</section>
+
+{{- with .Params.real }}
+<section class="wrap project-block">
+  <h2 class="block-title">{{ T "real_titulo" }}</h2>
+  <div class="real-grid">
+    {{- with .inventado }}<div class="real-col"><span class="over quiet">{{ T "inventado" }}</span><p>{{ . }}</p></div>{{ end }}
+    {{- with .real }}<div class="real-col is-real"><span class="over">{{ T "real" }}</span><p>{{ . }}</p></div>{{ end }}
+  </div>
+</section>
+{{- end }}
+
+{{- with .Params.metodo }}
+<section class="section wrap">
+  <div class="section-head"><h2 class="title">{{ T "metodo_titulo" }}</h2></div>
+  <ol class="method method-steps">
+    {{- range $i, $m := . }}
+    <li><svg class="i" aria-hidden="true"><use href="#i-{{ $m.icono | default "pen" }}"/></svg><b><span class="step-num">{{ printf "%02d" (add $i 1) }}</span> {{ $m.titulo }}</b><p>{{ $m.texto }}</p></li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+
+{{- with $etapas }}
+<section class="section wrap">
+  <div class="section-head">
+    <h2 class="title">{{ T "ruta_titulo" }}</h2>
+    {{- with $.Params.nota_etapas }}<p>{{ . }}</p>{{ end }}
+  </div>
+  <ol class="roadmap">
+    {{- range $i, $e := . }}
+    {{- $suyos := where $escritos "Params.stage" (add $i 1) }}
+    <li class="rm {{ $e.estado }}">
+      <span class="rm-mark" aria-hidden="true">{{ if eq $e.estado "done" }}<svg class="i"><use href="#i-check"/></svg>{{ else }}{{ printf "%02d" (add $i 1) }}{{ end }}</span>
+      <div class="rm-body{{ if ne $e.estado "planned" }} card{{ end }}">
+        <div class="rm-top">
+          <span class="sr-only">{{ printf "%02d" (add $i 1) }}</span>
+          <h3>{{ $e.titulo }}</h3>
+          <span class="state {{ $e.estado }}"><span class="dot"></span>{{ T (printf "etapa_%s" $e.estado) }}</span>
+        </div>
+        <p>{{ $e.texto }}</p>
+        {{- with $e.chips }}<div class="chips">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</div>{{ end }}
+        {{- if and (eq $e.estado "done") $e.cierre }}
+        {{- $cierre := time $e.cierre }}
+        <p class="rm-closed"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{ T "cerro" }} <time datetime="{{ $cierre.Format "2006-01-02" }}">{{ $cierre | time.Format "2 Jan 2006" }}</time></p>
+        {{- end }}
+        {{- /* Links of the stage. Articles go to the blog (book icon). Documents go to the code repository (GitHub icon);
+               while «repo» is empty they show as quiet text with the «codigo_pronto» note, never as dead links. */}}
+        {{- $docs := $e.documentos }}
+        {{- if or $suyos $docs }}
+        <div class="rm-links">
+          {{- with $suyos }}
+          <div class="rm-group">
+            <span class="over quiet">{{ with site.GetPage "/writing" }}{{ .Title }}{{ end }}</span>
+            <ul class="rm-posts">
+              {{- range . }}
+              <li><a href="{{ .RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>{{ .LinkTitle }}</span></a>{{ if .Params.muestra }} <span class="kind warn">{{ T "muestra" }}</span>{{ end }}{{ if .Draft }} <span class="kind warn">{{ T "borrador" }}</span>{{ end }}</li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+          {{- with $docs }}
+          <div class="rm-group">
+            <span class="over quiet">{{ T "documentos" }}</span>
+            <ul class="rm-posts rm-docs">
+              {{- range . }}
+              {{- $partes := slice }}{{ range split .ruta "/" }}{{ $partes = $partes | append (replace (urlquery .) "+" "%20") }}{{ end }}
+              {{- if $repo }}
+              <li><a href="{{ strings.TrimSuffix "/" $repo }}/blob/HEAD/{{ delimit $partes "/" | safeURL }}" target="_blank" rel="noopener noreferrer" title="{{ .ruta }}"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span>{{ .titulo }}</span></a></li>
+              {{- else }}
+              <li><span class="rm-doc-off" title="{{ .ruta }}"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span>{{ .titulo }}</span></span></li>
+              {{- end }}
+              {{- end }}
+            </ul>
+            {{- if not $repo }}{{ with $.Params.codigo_pronto }}<p class="rm-soon">{{ . }}</p>{{ end }}{{ end }}
+          </div>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+
+{{- with .Params.deja }}
+<section class="section wrap">
+  <div class="section-head"><h2 class="title">{{ T "deja_titulo" }}</h2></div>
+  <ul class="leaves">
+    {{- range . }}
+    {{- /* With «repo» set the whole card opens the folder on GitHub: the title link covers the card and the foot shows the arrow. */}}
+    {{- $enlace := "" }}{{ if and $repo .carpeta }}{{ $enlace = printf "%s/tree/HEAD/%s" (strings.TrimSuffix "/" $repo) .carpeta }}{{ end }}
+    <li class="card leaf{{ if $enlace }} is-link{{ end }}">
+      <span class="solve-ic"><svg class="i" aria-hidden="true"><use href="#i-{{ .icono | default "pen" }}"/></svg></span>
+      <h3>{{ if $enlace }}<a href="{{ $enlace }}" target="_blank" rel="noopener noreferrer">{{ .titulo }}</a>{{ else }}{{ .titulo }}{{ end }}</h3>
+      {{- with .texto }}<p>{{ . }}</p>{{ end }}
+      {{- with .carpeta }}
+      {{- if $enlace }}
+      <div class="leaf-foot"><code class="leaf-path"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>{{ . }}/</code><svg class="i leaf-go" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+      {{- else }}<code class="leaf-path">{{ . }}/</code>{{ end }}
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+<section class="section wrap">
+  <div class="log-head"><div><span class="kicker">{{ T "sigue_leyendo" }}</span><h2 class="title">{{ T "mas_de" }} {{ .LinkTitle }}</h2></div></div>
+  {{- with $escritos }}
+  {{ partial "entradas.html" . }}
+  {{- else }}
+  {{ partial "vacio.html" . }}
+  {{- end }}
+</section>
+
+{{ partial "suscribir.html" (dict "tag" "projects") }}
+{{ end }}

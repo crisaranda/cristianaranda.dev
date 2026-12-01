@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#contenido">{{ T "saltar" }}</a>
+  {{ partial "sprite.html" . }}
+  {{- /* Candado: lo marcado con «muestra = true» (una página, o el sitio en hugo.toml) no puede salir publicado. */ -}}
+  {{- if or .Params.muestra site.Params.muestra }}
+    {{- if hugo.IsProduction }}
+      {{- errorf "Contenido de muestra sin quitar en %q (%s): quita «muestra = true» de la página y de hugo.toml antes de publicar." .Path site.Language.Locale }}
+    {{- end }}
+  <p class="aviso-muestra" title="Contenido de muestra: se quita antes de subir">{{ T "muestra" }}</p>
+  {{- end }}
+  {{ partial "estado.html" . }}
+  {{ partial "nav.html" . }}
+  <main id="contenido">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{- with resources.Get "js/sitio.js" }}
+    {{- with . | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- end }}
+  {{- end }}
+  {{- /* Diagrams: only on pages that use them. They follow the light or dark theme. */ -}}
+  {{- if .Store.Get "hasMermaid" }}
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    const nodos = Array.from(document.querySelectorAll('pre.mermaid'));
+    nodos.forEach(function (n) { n.dataset.fuente = n.textContent; });
+    const sistema = window.matchMedia('(prefers-color-scheme: dark)');
+    function tema() {
+      const t = document.documentElement.getAttribute('data-theme');
+      if (t) return t;
+      return sistema.matches ? 'dark' : 'light';
+    }
+    async function pintar() {
+      const oscuro = tema() === 'dark';
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        flowchart: { useMaxWidth: false, htmlLabels: true },
+        sequence: { useMaxWidth: false },
+        themeCSS: '.nodeLabel, .edgeLabel, .messageText, .actor { font-size: 14px; }',
+        fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+        themeVariables: oscuro
+          ? { background: '#0f1826', primaryColor: '#13263a', primaryTextColor: '#e2e8f0', primaryBorderColor: '#38bdf8', lineColor: '#94a5ba', secondaryColor: '#141f30', tertiaryColor: '#1b283b', clusterBkg: '#141f30', clusterBorder: '#26354a', edgeLabelBackground: '#0f1826', noteBkgColor: '#1b283b', noteTextColor: '#e2e8f0', noteBorderColor: '#40526b', actorBkg: '#13263a', actorBorder: '#38bdf8', actorTextColor: '#e2e8f0', actorLineColor: '#40526b', signalColor: '#94a5ba', signalTextColor: '#e2e8f0', labelBoxBkgColor: '#13263a', labelBoxBorderColor: '#38bdf8', labelTextColor: '#e2e8f0', loopTextColor: '#b4c1d2' }
+          : { background: '#ffffff', primaryColor: '#f0f9ff', primaryTextColor: '#0f172a', primaryBorderColor: '#006194', lineColor: '#5b6b80', secondaryColor: '#f1f5f9', tertiaryColor: '#f8fafc', clusterBkg: '#f8fafc', clusterBorder: '#e2e8f0', edgeLabelBackground: '#ffffff', noteBkgColor: '#fffbeb', noteTextColor: '#0f172a', noteBorderColor: '#fcd34d', actorBkg: '#f0f9ff', actorBorder: '#006194', actorTextColor: '#0f172a', actorLineColor: '#cbd5e1', signalColor: '#475569', signalTextColor: '#0f172a', labelBoxBkgColor: '#f0f9ff', labelBoxBorderColor: '#006194', labelTextColor: '#0f172a', loopTextColor: '#475569' }
+      });
+      nodos.forEach(function (n) { n.removeAttribute('data-processed'); n.textContent = n.dataset.fuente; });
+      try { await mermaid.run({ nodes: nodos }); } catch (e) { console.error('diagram', e); }
+    }
+    pintar();
+    new MutationObserver(pintar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    sistema.addEventListener('change', function () { if (!document.documentElement.getAttribute('data-theme')) pintar(); });
+  </script>
+  {{- end }}
+</body>
+</html>

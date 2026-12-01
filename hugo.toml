@@ -1,0 +1,79 @@
+# Site settings. The address, the menu, my name and links, the status bar and the email box username.
+# The texts of the pages live in content/, the small labels in i18n/en.toml.
+
+baseURL = 'https://cristianaranda.dev/'
+title = 'Cristian Aranda'
+defaultContentLanguage = 'en'
+enableRobotsTXT = true
+titleCaseStyle = 'none'
+
+[taxonomies]
+  topic = 'topics'
+
+[languages.en]
+  locale = 'en'
+  label = 'English'
+
+[params]
+  author = 'Cristian Aranda'
+  # Safety lock: while this is true, a production build fails and nothing can be published.
+  muestra = false
+  # The text search engines and link previews show for the site.
+  description = 'Cristian Aranda, from Mexico. Eight years in the SRE team of a bank, now building on AWS in public. I write down what I decide and what breaks.'
+  # The short text under my name in the footer. Empty: the description above is used.
+  pie = 'Eight years in the SRE team of a bank. Now I build on AWS, in public.'
+  rol = 'SRE, moving into cloud infrastructure'
+  enfoque = 'Design, build and run cloud infrastructure'
+  estado = 'Building in public'
+  lugar = 'Mexico · Remote'
+  zona = 'UTC−6'
+  # The clock in the status bar shows the time in this zone. Empty: no clock.
+  relojZona = 'America/Mexico_City'
+  idiomas = 'Spanish (native) · English'
+  lema = 'Decisions and failures, written down.'
+  sistemas = 'lab, not production'
+  # Links. Empty ones are not shown.
+  github = 'https://github.com/crisaranda'
+  linkedin = 'https://www.linkedin.com/in/cristianaran/'
+  youtube = ''
+  # Buttondown username for the email box. Empty: the box shows the RSS link instead of a form.
+  buttondown = ''
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 1
+
+[[menus.main]]
+  name = 'Writing'
+  pageRef = '/writing'
+  weight = 10
+
+[[menus.main]]
+  name = 'Projects'
+  pageRef = '/projects'
+  weight = 20
+
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 30
+
+[outputs]
+  home = ['html', 'rss']
+  section = ['html', 'rss']
+  taxonomy = ['html']
+  term = ['html']
+
+[services.rss]
+  limit = 20
+
+[markup.highlight]
+  noClasses = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[markup.goldmark.renderer]
+  unsafe = false

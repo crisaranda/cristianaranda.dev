@@ -1,0 +1,37 @@
+{{- /* Email box. Usage: partial "suscribir.html" (dict "tag" "home")
+       tag: where the box is, sent to Buttondown with the address (home, article, about, projects, subscribe-page).
+       pagina: true on /subscribe/, where the title is the page heading and one more line is shown.
+       The form is plain HTML with no script. It only contacts Buttondown when someone submits it.
+       With «buttondown» empty in hugo.toml there is no form, only the RSS link. */ -}}
+{{- $usuario := trim (site.Params.buttondown | default "") " " }}
+{{- $rss := site.Home.OutputFormats.Get "rss" }}
+<section class="contact-section wrap" id="email"><div class="card feature band">
+  <div>
+    {{- if .pagina }}
+    <h1>{{ T "suscribir_titulo" }}</h1>
+    {{- else }}
+    <h2>{{ T "suscribir_titulo" }}</h2>
+    {{- end }}
+    <p class="band-note">{{ T "suscribir_texto" }}</p>
+    {{- if .pagina }}<p class="band-note">{{ T "suscribir_nota" }}</p>{{ end }}
+    {{- if not $usuario }}<p class="band-note">{{ T "suscribir_cerrado" }}</p>{{ end }}
+  </div>
+  {{- if $usuario }}
+  <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ $usuario }}" method="post">
+    <label class="sr-only" for="correo">{{ T "suscribir_correo" }}</label>
+    <div class="subscribe-row">
+      <input id="correo" type="email" name="email" required autocomplete="email" placeholder="{{ T "suscribir_ejemplo" }}">
+      <button class="btn btn-on-dark" type="submit">{{ T "suscribir_boton" }}</button>
+    </div>
+    <input type="hidden" value="1" name="embed">
+    {{- with .tag }}
+    <input type="hidden" name="tag" value="{{ . }}">
+    {{- end }}
+    <a class="subscribe-by" href="https://buttondown.com/" target="_blank" rel="noopener noreferrer">{{ T "suscribir_por" }}</a>
+  </form>
+  {{- else }}
+  {{- with $rss }}
+  <div class="band-actions"><a class="btn btn-on-dark" href="{{ .RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-rss"/></svg>RSS</a></div>
+  {{- end }}
+  {{- end }}
+</div></section>

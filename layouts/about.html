@@ -1,0 +1,95 @@
+{{ define "main" }}
+{{- /* About. Order: header with a profile card, the story, the project in progress, work history and education, the email box.
+       The first paragraph of the body opens the story in the header; the rest follows as prose.
+       Every block shows only when its data exists. */ -}}
+{{- $parrafos := findRE `(?s)<p>.*?</p>` .Content 1 }}
+{{- $apertura := index $parrafos 0 | default "" }}
+{{- $resto := .Content }}
+{{- with $apertura }}{{ $resto = replace $resto . "" 1 }}{{ end }}
+
+<section class="wrap about-head">
+  <div class="about-intro">
+    <span class="kicker">{{ .Title }}</span>
+    <h1>{{ .Params.titular | default .Title | markdownify }}</h1>
+    {{- with $apertura }}<div class="lede about-open">{{ . | safeHTML }}</div>{{ end }}
+  </div>
+
+  <aside class="card profile" aria-label="{{ T "de_un_vistazo" }}">
+    <span class="over">{{ T "de_un_vistazo" }}</span>
+    <div class="profile-who">
+      {{- with .Params.foto }}
+      <img class="avatar avatar-img" src="{{ . | relURL }}" alt="{{ site.Params.author }}" width="64" height="64">
+      {{- else }}
+      <span class="avatar" aria-hidden="true">{{ range split site.Params.author " " }}{{ substr . 0 1 }}{{ end }}</span>
+      {{- end }}
+      <div>
+        <p class="profile-name">{{ site.Params.author }}</p>
+        {{- with site.Params.rol }}<p class="profile-role">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+    <ul class="status-facts profile-facts">
+      {{- with site.Params.lugar }}<li><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>{{ . }}{{ with site.Params.zona }} · {{ . }}{{ end }}</span></li>{{ end }}
+      {{- with site.Params.idiomas }}<li><svg class="i" aria-hidden="true"><use href="#i-net"/></svg><span>{{ . }}</span></li>{{ end }}
+      {{- with site.Params.enfoque }}<li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>{{ . }}</span></li>{{ end }}
+    </ul>
+    <div class="profile-links">
+      {{- with site.Params.github }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>{{ end }}
+      {{- with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>LinkedIn</a>{{ end }}
+      {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}"><svg class="i" aria-hidden="true"><use href="#i-rss"/></svg>RSS</a>{{ end }}
+      <a href="#email"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg>{{ T "suscribir_boton" }}</a>
+    </div>
+  </aside>
+</section>
+
+{{- with trim $resto " \n" }}
+<section class="wrap about-story">
+  <div class="prose">{{ . | safeHTML }}</div>
+</section>
+{{- end }}
+
+{{- with .Params.trayectoria }}
+<section class="section wrap">
+  <div class="log-head"><div><h2 class="title">{{ T "trayectoria" }}</h2></div></div>
+  <ol class="roadmap jobs">
+    {{- range $i, $e := . }}
+    <li class="rm job {{ if eq $i 0 }}next{{ else }}past{{ end }}">
+      <span class="rm-mark" aria-hidden="true"><svg class="i"><use href="#i-{{ if eq $i 0 }}box{{ else }}cv{{ end }}"/></svg></span>
+      <div class="rm-body card">
+        <span class="job-when">{{ $e.cuando }}</span>
+        {{- with $e.nota }}<span class="over quiet">{{ . }}</span>{{ end }}
+        <h3>{{ $e.puesto }}</h3>
+        <p class="job-where">{{ $e.donde }}</p>
+        {{- with $e.logros }}<ul class="job-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{- with $e.chips }}<div class="chips">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</div>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+
+{{- /* Education: one card per entry, the same weight as a past job. Two per row from 768 px, three when there are three. */ -}}
+{{- with .Params.estudios }}
+<section class="section wrap">
+  <div class="log-head"><div><h2 class="title">{{ T "estudios" }}</h2></div></div>
+  <ul class="studies n{{ len . }}">
+    {{- range . }}
+    <li class="card study">
+      <span class="study-ic" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+      <div class="study-body"><h3>{{ .titulo }}</h3>{{ with .donde }}<p class="job-where">{{ . }}</p>{{ end }}</div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- /* The project in progress, as the same row as on the home page. Nothing when no project is in progress. */ -}}
+{{- with site.GetPage "/projects" }}{{ with (where .RegularPages "Params.estado" "next").ByDate.Reverse }}
+<section class="section wrap">
+  <div class="log-head"><div><h2 class="title">{{ T "ahora" }}</h2></div>{{ with site.GetPage "/projects" }}<a class="more" href="{{ .RelPermalink }}">{{ T "todos_proyectos" }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>{{ end }}</div>
+  {{ partial "proyectos.html" (first 1 .) }}
+</section>
+{{- end }}{{ end }}
+
+{{ partial "suscribir.html" (dict "tag" "about") }}
+{{ end }}

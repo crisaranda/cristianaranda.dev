@@ -1,0 +1,55 @@
+{{- /* Project rows, one per project and the full width of the page. Used on the home page and on /projects/.
+       Left: status, title, what it is, why it exists and chips. Right, when the project has stages: the stage it is on now
+       and a track of all its stages, numbered from 01 as on the project page.
+       Foot: start date, number of articles, and the code (the link when «repo» is set, else the note in «codigo_pronto»).
+       The title link covers the card; the link to the code sits above it. */ -}}
+{{- $escritos := where site.RegularPages "Section" "writing" }}
+<div class="projects">
+  {{- range . }}
+  {{- $id := .File.ContentBaseName }}
+  {{- $n := len (where $escritos "Params.project" $id) }}
+  {{- $etapas := .Params.etapas }}
+  <article class="card project{{ if $etapas }} has-track{{ end }}">
+    <div class="project-main">
+      <div class="project-top">
+        <span class="solve-ic"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span>
+        <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+        {{- with .Params.estado }}<span class="state {{ . }}"><span class="dot"></span>{{ T (printf "etapa_%s" .) }}</span>{{ end }}
+        {{- if .Draft }}<span class="kind warn">{{ T "borrador" }}</span>{{ end }}
+      </div>
+      {{- with .Description }}<p class="project-what">{{ . }}</p>{{ end }}
+      {{- with .Params.porque }}<p class="project-why">{{ . }}</p>{{ end }}
+      {{- with .Params.chips }}<div class="chips">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</div>{{ end }}
+    </div>
+
+    {{- with $etapas }}
+    {{- $hechas := len (where . "estado" "done") }}
+    {{- $actual := -1 }}
+    {{- range $i, $e := . }}{{ if and (eq $actual -1) (eq $e.estado "next") }}{{ $actual = $i }}{{ end }}{{ end }}
+    <div class="project-track">
+      {{- if ge $actual 0 }}
+      {{- $e := index . $actual }}
+      <span class="over">{{ T "etapa_actual" }}</span>
+      <p class="track-now"><span class="stage-num">{{ printf "%02d" (add $actual 1) }}</span> {{ $e.titulo }}</p>
+      {{- end }}
+      <ol class="track" aria-label="{{ T "etapas" }}">
+        {{- range $i, $e := . }}
+        <li class="{{ $e.estado }}" title="{{ printf "%02d" (add $i 1) }} · {{ $e.titulo }}"><span class="track-bar" aria-hidden="true"></span><span class="track-num">{{ printf "%02d" (add $i 1) }}</span><span class="sr-only"> {{ $e.titulo }}, {{ T (printf "etapa_%s" $e.estado) }}</span></li>
+        {{- end }}
+      </ol>
+      <p class="track-count">{{ $hechas }} {{ T "de" }} {{ len . }} {{ T "etapas_hechas" }}</p>
+    </div>
+    {{- end }}
+
+    <div class="door-foot project-foot">
+      <span>{{ T "empezo" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>{{ if $n }} · {{ $n }} {{ if eq $n 1 }}{{ T "guia" }}{{ else }}{{ T "guias" }}{{ end }}{{ end }}</span>
+      {{- with .Params.repo }}
+      <a class="more project-repo" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>{{ T "ver_lab" }}</a>
+      {{- else }}{{ with .Params.codigo_pronto }}
+      <span class="project-soon"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>{{ . }}</span>
+      {{- end }}{{ end }}
+      <svg class="i project-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </div>
+  </article>
+  {{- end }}
+</div>

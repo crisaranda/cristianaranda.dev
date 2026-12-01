@@ -1,0 +1,13 @@
+{{- /* Status bar. Every value is true: the state and place come from hugo.toml,
+       the clock and the TTFB are measured in the reader's browser by sitio.js. */ -}}
+<aside class="telemetry" aria-label="{{ T "estado_sitio" }}"><div class="wrap">
+  <div class="group">
+    {{- with site.Params.estado }}<span class="pill"><span class="dot brand"></span>{{ . }}</span>{{ end }}
+    {{- with site.Params.lugar }}<span class="opt sep">/</span><span class="opt">{{ . }}{{ with site.Params.zona }} ({{ . }}){{ end }}</span>{{ end }}
+    {{- with site.Params.sistemas }}<span class="opt-xl sep">/</span><span class="opt-xl">{{ . }}</span>{{ end }}
+  </div>
+  <div class="group">
+    {{- with site.Params.relojZona }}<div class="kv" title="{{ T "hora_titulo" }}">{{ T "hora" }} <b id="hora" data-zona="{{ . }}">--:--</b></div>{{ end }}
+    <div class="kv kv-opt" title="{{ T "ttfb_titulo" }}">TTFB <b class="brand" id="ttfb">—</b></div>
+  </div>
+</div></aside>

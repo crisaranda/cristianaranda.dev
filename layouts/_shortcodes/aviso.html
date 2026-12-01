@@ -1,0 +1,8 @@
+{{- /* Callout. Usage: {{< aviso tipo="warn" titulo="Watch out" >}}text{{< /aviso >}}
+       tipo: note (blue), tip (green), warn (amber) or danger (red). Without titulo, the type's name is the title. */ -}}
+{{- $tipo := .Get "tipo" | default "note" }}
+{{- if not (in (slice "note" "tip" "warn" "danger") $tipo) }}{{ $tipo = "note" }}{{ end }}
+<div class="callout {{ $tipo }}">
+  <p class="callout-title">{{ .Get "titulo" | default (T (printf "aviso_%s" $tipo)) }}</p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>

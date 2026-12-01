@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{- $id := path.Base .RelPermalink }}
+{{- $dato := index (where hugo.Data.topics.lista "id" $id) 0 }}
+<section class="wrap page-head">
+  <span class="kicker">{{ T "tema" }}</span>
+  <h1>{{ .LinkTitle }}</h1>
+  {{- with $dato }}<p class="lede">{{ .text }}</p>{{ end }}
+</section>
+<section class="wrap page-body">
+  {{ partial "filtros.html" (dict "actual" .) }}
+  {{- $n := len .Pages }}
+  <p class="filter-count">{{ $n }} {{ if eq $n 1 }}{{ T "guia" }}{{ else }}{{ T "guias" }}{{ end }}</p>
+  {{ partial "entradas.html" .Pages.ByWeight }}
+</section>
+{{ end }}

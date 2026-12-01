@@ -1,0 +1,19 @@
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="{{ site.Home.RelPermalink }}"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="logo-name">cristianaranda<span>.dev</span></span></a>
+  <nav class="nav" aria-label="Main">
+    {{- $actual := . }}
+    {{- range site.Menus.main }}
+    {{- /* No se muestra una página en borrador ni, ya publicado, una sección vacía. */ -}}
+    {{- $vacia := false }}
+    {{- with .Page }}{{ if and .IsSection hugo.IsProduction (eq (len .RegularPages) 0) }}{{ $vacia = true }}{{ end }}{{ end }}
+    {{- if and .URL (not $vacia) }}
+    {{- $aqui := or ($actual.IsMenuCurrent "main" .) ($actual.HasMenuCurrent "main" .) }}
+    {{- with .Page }}{{ if and .IsSection (eq $actual.Section .Section) (not $actual.IsHome) }}{{ $aqui = true }}{{ end }}{{ end }}
+    <a href="{{ .URL }}"{{ if $aqui }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+    {{- end }}
+  </nav>
+  <div class="head-actions">
+    <button class="theme-btn" type="button" aria-label="{{ T "cambiar_tema" }}" title="{{ T "cambiar_tema" }}"><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  </div>
+</div></header>

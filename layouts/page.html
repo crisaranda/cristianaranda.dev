@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{- $esEntrada := not .Date.IsZero }}
+{{- $indice := and $esEntrada (gt (len .Fragments.Identifiers) 2) }}
+{{- if $esEntrada }}
+<article class="wrap article">
+  <header class="article-head">
+    <div class="crumbs">
+      <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+      {{- range first 1 (.GetTerms "topics") }}<span>/</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    </div>
+    <h1>{{ .Title | markdownify }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <div class="byline">
+      {{- with site.GetPage "/about" }}<span>{{ T "por" }} <a href="{{ .RelPermalink }}">{{ site.Params.author }}</a></span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span>{{ .ReadingTime }} {{ T "lectura" }}</span>
+      {{- range first 1 (.GetTerms "topics") }}<a class="kind info" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      {{- if .Draft }}<span class="kind warn">{{ T "borrador" }}</span>{{ end }}
+    </div>
+  </header>
+  {{- if $indice }}
+  <details class="toc-mobile"><summary><span class="over quiet">{{ T "en_esta_pagina" }}</span><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></summary><nav aria-label="{{ T "en_esta_pagina" }}">{{ partial "indice.html" .Fragments.Headings }}</nav></details>
+  {{- end }}
+  <div class="article-grid{{ if not $indice }} no-toc{{ end }}">
+    <div class="article-main">
+      {{- with .Params.video }}
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ . }}" title="{{ $.Title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      {{- end }}
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      {{- with .Params.repo }}
+      <div class="actions repo"><a class="btn btn-line" href="{{ . }}" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>{{ T "ver_lab" }}</a></div>
+      {{- end }}
+    </div>
+    {{- if $indice }}
+    <aside class="toc" aria-label="{{ T "en_esta_pagina" }}">
+      <span class="over quiet">{{ T "en_esta_pagina" }}</span>
+      {{ partial "indice.html" .Fragments.Headings }}
+    </aside>
+    {{- end }}
+  </div>
+</article>
+
+{{- with .GetTerms "topics" }}
+{{- $tema := index . 0 }}
+{{- $otros := where $tema.Pages "RelPermalink" "ne" $.RelPermalink }}
+{{- if $otros }}
+<section class="section wrap">
+  <div class="log-head"><div><span class="kicker">{{ T "sigue_leyendo" }}</span><h2 class="title">{{ T "mas_de" }} {{ $tema.LinkTitle }}</h2></div><a class="more" href="{{ $tema.RelPermalink }}">{{ T "ver_tema" }} <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  {{ partial "entradas.html" (first 3 $otros) }}
+</section>
+{{- end }}
+{{- end }}
+{{ partial "suscribir.html" (dict "tag" "article") }}
+{{- else }}
+<section class="wrap page-head">
+  <span class="kicker">{{ .Title }}</span>
+  <h1>{{ .Params.titular | default .Title | markdownify }}</h1>
+</section>
+<section class="wrap page-body">
+  <div class="prose">{{ .Content }}</div>
+</section>
+{{- end }}
+{{ end }}

@@ -1,0 +1,9 @@
+{{- /* Topic filter: one link to all the writing and one per topic that has articles.
+       The page being shown is marked as current. */ -}}
+{{- $actual := .actual }}
+<nav class="filters" aria-label="{{ T "temas" }}">
+  {{- with site.GetPage "/writing" }}<a class="filter" href="{{ .RelPermalink }}"{{ if eq . $actual }} aria-current="page"{{ end }}>{{ T "todos" }}</a>{{ end }}
+  {{- range hugo.Data.topics.lista }}
+  {{- with site.GetPage (printf "/topics/%s" .id) }}<a class="filter" href="{{ .RelPermalink }}"{{ if eq . $actual }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ end }}
+  {{- end }}
+</nav>

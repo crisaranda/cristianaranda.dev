@@ -1,0 +1,17 @@
+{{- /* A list of articles as cards: topic, date, title, summary and reading time. */ -}}
+<div class="posts">
+  {{- range . }}
+  <a class="card post" href="{{ .RelPermalink }}">
+    <div class="post-main">
+      <div class="post-meta">
+        {{- range first 1 (.GetTerms "topics") }}<span class="kind info">{{ .LinkTitle }}</span>{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+        {{- if .Draft }}<span class="kind warn">{{ T "borrador" }}</span>{{ end }}
+      </div>
+      <h3>{{ .LinkTitle }}</h3>
+      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+    </div>
+    <div class="post-side"><span>{{ .ReadingTime }} {{ T "lectura" }}</span><span class="post-go"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+  </a>
+  {{- end }}
+</div>
