@@ -76,7 +76,7 @@ nota_etapas = 'Each stage builds on the one before. I plan its details when it s
   chips = ['bash', 'git']
 [[etapas]]
   titulo = 'Terraform'
-  texto = 'The server, described in code.'
+  texto = 'The same server, created by Terraform from code.'
   estado = 'planned'
   chips = ['terraform']
 [[etapas]]
