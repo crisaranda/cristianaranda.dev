@@ -35,6 +35,6 @@ foto = ''
 
 Hi, I'm Cristian, from Mexico. For eight years I worked in the SRE team of a bank, where everything ran on-premises. I led the automation area and also worked on monitoring.
 
-In June 2026 I left the bank to move into cloud infrastructure. Since November 2026 I have been learning cloud infrastructure on AWS, in public. I want a hands-on role where I design, build and run it.
+In June 2026 I left the bank to move into cloud infrastructure. I am learning it on AWS, in public. I want a hands-on role where I design, build and run it.
 
 I learn by building Ohtli, a lab around a made-up company that sells event tickets with pretix, a real app. It grows in nine stages, and each one is based on something a real company went through. Each stage starts with a goal, not the steps. When a stage is done, an AI breaks the lab with failures from real incidents. I only get the symptom a customer would report, and I find the cause. Then I write down what I decided and what broke.
