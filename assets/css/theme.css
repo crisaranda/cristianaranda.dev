@@ -269,6 +269,7 @@ a.topic:hover{border-color:var(--accent-hover)}
 .band{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center;padding:28px;border-radius:24px}
 .band h1,.band h2{margin:0;font:700 clamp(25px,3vw,32px)/1.2 var(--f-display);letter-spacing:-.02em;color:#fff}
 .band-note{margin-top:8px;color:#cbd5e1;font-size:15px;max-width:60ch}
+.band-feed code{display:block;margin-top:6px;color:#fff;font:500 14px/1.5 var(--f-mono);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .band-actions{display:flex;flex-wrap:wrap;gap:10px}
 .feature :focus-visible{outline-color:#7dd3fc}
 .subscribe{display:grid;gap:10px;width:100%;max-width:440px}

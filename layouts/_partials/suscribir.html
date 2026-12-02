@@ -15,6 +15,8 @@
     <p class="band-note">{{ T "suscribir_texto" }}</p>
     {{- if .pagina }}<p class="band-note">{{ T "suscribir_nota" }}</p>{{ end }}
     {{- if not $usuario }}<p class="band-note">{{ T "suscribir_cerrado" }}</p>{{ end }}
+    {{- /* The address of the feed in plain sight, for people who open the RSS button in a browser and only see code. */}}
+    {{- if not $usuario }}{{ with $rss }}<p class="band-note band-feed">{{ T "suscribir_rss" }} <code>{{ .Permalink }}</code></p>{{ end }}{{ end }}
   </div>
   {{- if $usuario }}
   <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ $usuario }}" method="post">

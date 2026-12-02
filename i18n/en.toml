@@ -86,6 +86,8 @@ suscribir_titulo = 'Get the next one'
 suscribir_texto = 'Each new article, as soon as it is out.'
 suscribir_nota = 'RSS needs no account and no email.'
 suscribir_cerrado = 'Email updates are not open yet. For now you can follow by RSS.'
+# Shown with the address of the feed next to it.
+suscribir_rss = 'Copy this address into an RSS reader.'
 suscribir_correo = 'Your email address'
 suscribir_ejemplo = 'you@example.com'
 suscribir_boton = 'Follow'
