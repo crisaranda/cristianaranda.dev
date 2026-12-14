@@ -2,19 +2,19 @@
 # The Ohtli project. Its card on the home page and on /projects/, and its own page.
 # Here you change the status, the stages, the method, the documents and what each stage leaves behind.
 title = 'Ohtli'
-titular = 'One service, built in *nine stages.*'
+titular = 'One service, built in *seven stages.*'
 # The start date of the project.
 date = 2026-11-26
 description = 'A ticket-selling service I am building on AWS, to run as if it were production.'
 # next (shown as In progress), done or planned.
 estado = 'next'
-chips = ['aws', 'linux', 'pretix']
+chips = ['aws', 'terraform', 'docker', 'linux']
 # Optional. Why the project exists, in one or two sentences. It shows on the project card under the description.
 porque = 'Ohtli is my lab. A made-up company sells event tickets with pretix, and I do the work of its infrastructure engineer. Each stage ends with an article about what I decided and what broke.'
 # Link to the public code. Empty: not shown.
 repo = ''
 # Optional. While repo is empty, a short note on the card about when the code opens. Empty: nothing shows.
-codigo_pronto = ''
+codigo_pronto = 'Public repo opens at stage 2'
 # Optional. One line under the title of the stages on the project page. Empty: nothing shows.
 nota_etapas = 'Each stage builds on the one before. I plan its details when it starts.'
 
@@ -34,8 +34,8 @@ nota_etapas = 'Each stage builds on the one before. I plan its details when it s
   texto = 'I build it on AWS. In the first stages I can follow the official guides. Later the help drops, until I only get a requirement and plan the work myself.'
 [[metodo]]
   icono = 'pulse'
-  titulo = 'Break'
-  texto = 'When I say a stage is done, an AI breaks the lab with failures from real incidents and does not tell me which. I only get the symptom a customer would report. The AI never builds the lab or gives me steps.'
+  titulo = 'Break and review'
+  texto = 'When a stage is done, an AI injects failures from real incidents and gives me only the symptom a customer would report. From stage two on, I also review and reject AI-generated pull requests carrying real production bugs. The AI never builds the lab or gives me steps.'
 [[metodo]]
   icono = 'branch'
   titulo = 'Write'
@@ -53,9 +53,9 @@ nota_etapas = 'Each stage builds on the one before. I plan its details when it s
   texto = 'What I saw, what it was and how long it took me to bring the service back.'
   carpeta = ''
 [[deja]]
-  icono = 'pen'
-  titulo = 'What I enjoyed'
-  texto = 'What I liked most.'
+  icono = 'search'
+  titulo = 'Numbers'
+  texto = 'Monthly cost, recovery times and what I measured.'
   carpeta = ''
 
 # Stages, numbered from 01 in this order. estado is next, done or planned.
@@ -66,49 +66,39 @@ nota_etapas = 'Each stage builds on the one before. I plan its details when it s
 
 [[etapas]]
   titulo = 'By hand'
-  texto = 'pretix on one server, installed by me. Someone can buy a ticket from the internet, and everything comes back after a restart.'
+  texto = 'pretix on one server in my own VPC, installed by hand with HTTPS and tested backups. Everything comes back after a restart.'
   estado = 'next'
-  chips = ['linux', 'server', 'nginx']
+  chips = ['linux', 'nginx', 'backups']
 [[etapas]]
-  titulo = 'Script and Git'
-  texto = 'The same server, rebuilt by a script that lives in Git.'
+  titulo = 'Terraform base'
+  texto = 'The VPC, server, security groups and IAM built from Terraform code, with remote state and a separate backup bucket.'
   estado = 'planned'
-  chips = ['bash', 'git']
-[[etapas]]
-  titulo = 'Terraform'
-  texto = 'The same server, created by Terraform from code.'
-  estado = 'planned'
-  chips = ['terraform']
-[[etapas]]
-  titulo = 'My own network'
-  texto = 'Its own network across two Availability Zones, behind a load balancer.'
-  estado = 'planned'
-  chips = ['networking', 'load balancer']
-[[etapas]]
-  titulo = 'Managed database'
-  texto = 'The data moves to a database that AWS runs, with automatic backups.'
-  estado = 'planned'
-  chips = ['database', 'backups']
+  chips = ['terraform', 'iam', 'bash']
 [[etapas]]
   titulo = 'Containers'
-  texto = 'The app in a container image of my own.'
+  texto = 'My own container image for pretix, stored in ECR and rolled back by tag.'
   estado = 'planned'
-  chips = ['docker']
+  chips = ['docker', 'ecr']
 [[etapas]]
-  titulo = 'CI/CD and environments'
-  texto = 'Deploys from a pipeline, with a test environment kept apart from production.'
+  titulo = 'Multi-AZ network and load balancer'
+  texto = 'Public and private subnets across two Availability Zones, behind an Application Load Balancer with ACM.'
   estado = 'planned'
-  chips = ['ci/cd', 'environments']
+  chips = ['networking', 'alb', 'acm']
 [[etapas]]
-  titulo = 'Reliability'
-  texto = 'A reliability target (SLO) for the service, with alerts and autoscaling.'
+  titulo = 'Managed data'
+  texto = 'Data moves off the server: RDS PostgreSQL, managed Redis, shared media and split Terraform states.'
   estado = 'planned'
-  chips = ['slo', 'alerts', 'autoscaling']
+  chips = ['rds', 'redis', 's3']
 [[etapas]]
-  titulo = 'Python and rebuild'
-  texto = 'Everything destroyed and brought back up, against the clock.'
+  titulo = 'ECS Fargate and CI/CD'
+  texto = 'Web and worker services on ECS Fargate, deployed from GitHub Actions using OIDC across staging and production.'
   estado = 'planned'
-  chips = ['python', 'rebuild']
+  chips = ['ecs', 'ci/cd', 'oidc']
+[[etapas]]
+  titulo = 'Reliability, security and rebuild'
+  texto = 'An SLO, actionable alerts, autoscaling, a leaked-key drill and a full rebuild from zero against the clock.'
+  estado = 'planned'
+  chips = ['slo', 'security', 'python']
 +++
 
-Ohtli is my lab. A made-up company sells event tickets with pretix, and I do the work of its infrastructure engineer. The service starts simple and grows in nine stages.
+Ohtli is my lab. A made-up company sells event tickets with pretix, and I do the work of its infrastructure engineer. The service starts simple and grows in seven stages.

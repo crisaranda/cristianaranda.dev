@@ -8,9 +8,9 @@ terminal = '''
 $ whoami
 cristian
 $ cat now.txt
-starting stage 1 of 9 on Ohtli
-one server, installed by hand
-next, the same server rebuilt by a script
+starting stage 1 of 7 on Ohtli
+one server on AWS, installed by hand
+next, the base infrastructure in Terraform
 '''
 
 [[franja]]
@@ -36,4 +36,4 @@ next, the same server rebuilt by a script
 
 # I build on AWS and I show my *reasoning.*
 
-I spent eight years in the SRE team of a bank in Mexico, all on-premises. Now I am learning cloud infrastructure on AWS by building a lab. I write down the options I had, why I picked one and what broke.
+I spent eight years in the SRE team of a bank in Mexico, all on-premises. Now I build cloud infrastructure on AWS in a lab. I write down the options I had, why I picked one and what broke.

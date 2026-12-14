@@ -5,7 +5,7 @@ title = 'About'
 layout = 'about'
 # The text search engines and link previews show for this page.
 description = 'For eight years I worked in the SRE team of a bank. I led the automation area and also worked on monitoring. Now I build on AWS, in public.'
-titular = "Eight years in a bank's SRE team. Now *learning cloud infrastructure on AWS.*"
+titular = "Eight years in a bank's SRE team. Now *building cloud infrastructure on AWS.*"
 # Optional. A photo for the profile card, as a path under static/ (for example 'img/cristian.jpg'). Empty: the initials.
 foto = ''
 
@@ -14,9 +14,9 @@ foto = ''
 
 [[trayectoria]]
   cuando = 'Jul 2026 — now'
-  puesto = 'Learning cloud infrastructure on AWS'
+  puesto = 'Building cloud infrastructure on AWS'
   donde = 'Self-directed lab, Ohtli · Remote'
-  chips = ['aws', 'linux', 'pretix']
+  chips = ['aws', 'linux', 'networking']
 
 [[trayectoria]]
   cuando = 'Jun 2023 — Jun 2026'
@@ -35,6 +35,6 @@ foto = ''
 
 Hi, I'm Cristian, from Mexico. For eight years I worked in the SRE team of a bank, where everything ran on-premises. I led the automation area and also worked on monitoring.
 
-In June 2026 I left the bank to move into cloud infrastructure. I am learning it on AWS, in public. I want a hands-on role where I design, build and run it.
+In June 2026 I left the bank to move into cloud infrastructure. Now I build it on AWS, in public. I want a hands-on role where I design, build and run it.
 
-I learn by building Ohtli, a lab around a made-up company that sells event tickets with pretix, a real app. It grows in nine stages, and each one is based on something a real company went through. Each stage starts with a goal, not the steps. When a stage is done, an AI breaks the lab with failures from real incidents. I only get the symptom a customer would report, and I find the cause. Then I write down what I decided and what broke.
+I learn by building Ohtli, a lab around a made-up company that sells event tickets with pretix, a real app. It grows in seven stages, and each one is based on something a real company went through. Each stage starts with a goal, not the steps. When a stage is done, an AI breaks the lab with failures from real incidents. I only get the symptom a customer would report, and I find the cause. Then I write down what I decided and what broke.
